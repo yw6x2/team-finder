@@ -1,0 +1,150 @@
+[
+  {
+    "model": "users.customuser",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$abc123$hashed_placeholder",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin@example.com",
+      "first_name": "Админ",
+      "last_name": "Системный",
+      "email": "admin@example.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "avatar": null,
+      "bio": "Администратор системы Team Finder.",
+      "phone": "+7 900 000 0001",
+      "github": "https://github.com/admin",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$abc123$hashed_placeholder",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "ivan@example.com",
+      "first_name": "Иван",
+      "last_name": "Петров",
+      "email": "ivan@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-10T10:00:00Z",
+      "avatar": null,
+      "bio": "Full-stack разработчик, люблю Python и React.",
+      "phone": "+7 900 111 2233",
+      "github": "https://github.com/ivanpetrov",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$abc123$hashed_placeholder",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "maria@example.com",
+      "first_name": "Мария",
+      "last_name": "Сидорова",
+      "email": "maria@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-15T12:00:00Z",
+      "avatar": null,
+      "bio": "UI/UX дизайнер и фронтенд разработчик.",
+      "phone": "+7 900 222 3344",
+      "github": "https://github.com/mariasidorova",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$abc123$hashed_placeholder",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "alex@example.com",
+      "first_name": "Алексей",
+      "last_name": "Козлов",
+      "email": "alex@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-20T09:00:00Z",
+      "avatar": null,
+      "bio": "DevOps инженер, специализируюсь на Kubernetes и CI/CD.",
+      "phone": "+7 900 333 4455",
+      "github": "https://github.com/alexkozlov",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 1,
+    "fields": {
+      "author": 2,
+      "title": "Платформа для онлайн-обучения",
+      "description": "Разрабатываем платформу для онлайн-курсов с видеолекциями, тестами и сертификатами. Нужны backend-разработчики на Django и frontend на React.",
+      "status": "active",
+      "pub_date": "2024-01-12T10:00:00Z",
+      "members": [3]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 2,
+    "fields": {
+      "author": 2,
+      "title": "Мобильное приложение для трекинга привычек",
+      "description": "Приложение для формирования полезных привычек с геймификацией и социальными функциями. Ищем разработчиков React Native и дизайнеров.",
+      "status": "active",
+      "pub_date": "2024-01-18T14:00:00Z",
+      "members": []
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 3,
+    "fields": {
+      "author": 3,
+      "title": "Дизайн-система для стартапов",
+      "description": "Создаём открытую дизайн-систему с готовыми компонентами для Figma и кодом для React. Нужны дизайнеры и frontend-разработчики.",
+      "status": "active",
+      "pub_date": "2024-01-22T11:00:00Z",
+      "members": [2]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 4,
+    "fields": {
+      "author": 4,
+      "title": "Инструмент мониторинга микросервисов",
+      "description": "Разработка open-source инструмента для мониторинга микросервисных архитектур. Стек: Go, Prometheus, Grafana.",
+      "status": "active",
+      "pub_date": "2024-01-25T09:00:00Z",
+      "members": []
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 5,
+    "fields": {
+      "author": 3,
+      "title": "Маркетплейс цифровых иллюстраций",
+      "description": "Платформа для продажи и покупки цифровых иллюстраций и шаблонов. Завершённый проект.",
+      "status": "done",
+      "pub_date": "2023-12-01T10:00:00Z",
+      "members": [2, 4]
+    }
+  }
+]

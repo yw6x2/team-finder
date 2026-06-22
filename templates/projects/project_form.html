@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Team Finder{% endblock %}
+{% block content %}
+<div class="page-header"><h1>{{ title }}</h1></div>
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div class="form-errors">{{ field.errors.0 }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">
+            {% if project %}Сохранить изменения{% else %}Опубликовать{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

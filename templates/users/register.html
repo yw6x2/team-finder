@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Team Finder{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:center;padding-top:20px;">
+<div class="form-card" style="width:100%;">
+    <h2 style="margin-bottom:24px;text-align:center;">Регистрация</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="form-errors">{{ field.errors.0 }}</div>{% endif %}
+            {% if field.help_text %}<small style="color:#999;">{{ field.help_text }}</small>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Зарегистрироваться</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:0.9rem;color:#666;">
+        Уже есть аккаунт? <a href="/users/login/" style="color:#e94560;">Войти</a>
+    </p>
+</div>
+</div>
+{% endblock %}

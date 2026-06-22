@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Вход — Team Finder{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:center;padding-top:20px;">
+<div class="form-card" style="width:100%;">
+    <h2 style="margin-bottom:24px;text-align:center;">Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="form-errors">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+        <div class="form-errors" style="margin-bottom:12px;">{{ form.non_field_errors.0 }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Войти</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:0.9rem;color:#666;">
+        Нет аккаунта? <a href="/users/register/" style="color:#e94560;">Зарегистрироваться</a>
+    </p>
+    <p style="text-align:center;margin-top:8px;font-size:0.9rem;">
+        <a href="/users/password/change/" style="color:#e94560;">Сменить пароль</a>
+    </p>
+</div>
+</div>
+{% endblock %}

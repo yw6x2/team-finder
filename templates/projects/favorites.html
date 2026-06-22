@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Избранное — Team Finder{% endblock %}
+{% block content %}
+<div class="page-header"><h1>⭐ Избранное</h1></div>
+{% if projects %}
+<div class="cards-grid">
+{% for project in projects %}
+<div class="card">
+    <button class="fav-btn active" data-project="{{ project.pk }}">★</button>
+    <div class="card-title"><a href="/project/{{ project.pk }}/">{{ project.title }}</a></div>
+    <div class="card-desc">{{ project.description|truncatechars:120 }}</div>
+    <div class="card-meta">
+        <div class="card-author">
+            <div class="avatar">{{ project.author.first_name|first|upper }}</div>
+            <a href="/users/profile/{{ project.author.pk }}/">{{ project.author.get_full_name }}</a>
+        </div>
+        <span>{{ project.pub_date|date:"d.m.Y" }}</span>
+    </div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p style="color:#999;margin-top:20px;">Вы ещё не добавили ни одного проекта в избранное.</p>
+{% endif %}
+{% endblock %}

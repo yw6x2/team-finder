@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи — Team Finder{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Все пользователи</h1></div>
+
+{% if user.is_authenticated %}
+<div class="filter-bar">
+    <a href="/users/list/" {% if not current_filter %}class="active"{% endif %}>Все</a>
+    <a href="?filter=fav_authors" {% if current_filter == 'fav_authors' %}class="active"{% endif %}>Авторы избранных проектов</a>
+    <a href="?filter=joined_authors" {% if current_filter == 'joined_authors' %}class="active"{% endif %}>Авторы проектов, в которых я участвую</a>
+    <a href="?filter=liked_me" {% if current_filter == 'liked_me' %}class="active"{% endif %}>Пользователи, которым нравятся мои проекты</a>
+    <a href="?filter=my_members" {% if current_filter == 'my_members' %}class="active"{% endif %}>Участники моих проектов</a>
+</div>
+{% endif %}
+
+<div class="cards-grid">
+{% for u in page_obj %}
+<div class="user-card">
+    <div class="avatar-lg">
+        {% if u.avatar %}<img src="{{ u.avatar.url }}" alt="">{% else %}{{ u.first_name|first|upper }}{% endif %}
+    </div>
+    <h3><a href="/users/profile/{{ u.pk }}/">{{ u.get_full_name }}</a></h3>
+    <p style="font-size:0.82rem;color:#999;margin-bottom:12px;">{{ u.date_joined|date:"d.m.Y" }}</p>
+    <a href="/users/profile/{{ u.pk }}/" class="btn btn-outline" style="font-size:0.85rem;">Посмотреть контакты</a>
+</div>
+{% empty %}
+<p style="grid-column:1/-1;color:#999;">Пользователи не найдены.</p>
+{% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if current_filter %}&filter={{ current_filter }}{% endif %}">&laquo;</a>{% endif %}
+    {% for num in page_obj.paginator.page_range %}
+    {% if page_obj.number == num %}<span class="current">{{ num }}</span>
+    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}<a href="?page={{ num }}{% if current_filter %}&filter={{ current_filter }}{% endif %}">{{ num }}</a>{% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if current_filter %}&filter={{ current_filter }}{% endif %}">&raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

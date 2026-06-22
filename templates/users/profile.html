@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.get_full_name }} — Team Finder{% endblock %}
+{% block content %}
+<div class="profile-header">
+    <div class="profile-avatar">
+        {% if profile_user.avatar %}
+        <img src="{{ profile_user.avatar.url }}" alt="">
+        {% else %}
+        {{ profile_user.first_name|first|upper }}
+        {% endif %}
+    </div>
+    <div class="profile-info">
+        <h1>{{ profile_user.get_full_name }}</h1>
+        {% if profile_user.bio %}<p>{{ profile_user.bio }}</p>{% endif %}
+        {% if profile_user.email %}<p><i class="fa fa-envelope"></i> {{ profile_user.email }}</p>{% endif %}
+        {% if profile_user.phone %}<p><i class="fa fa-phone"></i> {{ profile_user.phone }}</p>{% endif %}
+        {% if profile_user.github %}<p><i class="fab fa-github"></i> <a href="{{ profile_user.github }}" target="_blank">GitHub</a></p>{% endif %}
+
+        <div class="profile-actions">
+            {% if user == profile_user %}
+            <a href="/users/profile/edit/" class="btn btn-secondary">Редактировать профиль</a>
+            <a href="/project/create/" class="btn btn-primary">+ Добавить проект</a>
+            <a href="/users/password/change/" class="btn btn-secondary">Сменить пароль</a>
+            {% endif %}
+            <button class="btn btn-outline share-btn">Поделиться профилем</button>
+        </div>
+    </div>
+</div>
+
+<div class="section-title">Проекты пользователя</div>
+{% if projects %}
+<div class="cards-grid">
+{% for project in projects %}
+<div class="card">
+    <div class="card-title"><a href="/project/{{ project.pk }}/">{{ project.title }}</a></div>
+    <div class="card-desc">{{ project.description|truncatechars:100 }}</div>
+    <div class="card-meta">
+        <span class="badge {% if project.status == 'active' %}badge-active{% else %}badge-done{% endif %}">{{ project.get_status_display }}</span>
+        <span>{{ project.pub_date|date:"d.m.Y" }}</span>
+    </div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p style="color:#999;">У пользователя пока нет проектов.</p>
+{% endif %}
+{% endblock %}

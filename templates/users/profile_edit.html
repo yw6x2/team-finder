@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать профиль — Team Finder{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Редактировать профиль</h1></div>
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="form-errors">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
